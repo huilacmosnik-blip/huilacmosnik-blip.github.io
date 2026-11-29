@@ -258,12 +258,11 @@ const API_URL = 'https://onrender.com';
 let curOrderId = null, checkTimer = null;
 
 function stopCheck(){ if(checkTimer){ clearInterval(checkTimer); checkTimer = null; } }
+function stopCheck(){ if(checkTimer){ clearInterval(checkTimer); checkTimer = null; } }
 function closeM(id){ if(id === 'payModal') stopCheck(); document.getElementById(id).classList.remove('open'); }
 
 const API_URL = 'https://onrender.com';
 let curOrderId = null, checkTimer = null;
-
-function stopCheck(){ if(checkTimer){ clearInterval(checkTimer); checkTimer = null; } }
 
 async function openPayModal(){
   let uid = document.getElementById('userIdInp').value.trim();
@@ -307,7 +306,6 @@ async function verifyPayment(isAuto = false){
       let p = selGame.packs.at(selPackIdx), sell = calcSell(p.cost), prof = sell - p.cost;
       stats.orders += 1; stats.turn += sell; stats.prof += prof;
       localStorage.setItem('cd_stats', JSON.stringify(stats)); syncUserUI();
-
       document.getElementById('payStep1').style.display = 'none';
       document.getElementById('payStep2').style.display = 'block';
       document.getElementById('doneText').innerText = `Товар «${selGame.name} — ${p.amt}» отправлен на ${uid}!`;
@@ -318,7 +316,7 @@ async function verifyPayment(isAuto = false){
 }
 
 syncUserUI(); pickGame('stars');
-
 </script>
 </body>
 </html>
+
