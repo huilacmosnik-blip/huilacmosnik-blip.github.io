@@ -306,7 +306,7 @@ function checkPin(){
   } else alert('Неверный пин-код');
 }
 function saveMarkup(){ markup = Math.max(1, Number(document.getElementById('markupInp').value)||18); localStorage.setItem('cd_markup', markup); renderPacks(); updateSummary(); }
-const PAY_LINK = 'https://yoomoney.ru';
+const PAY_LINK = 'https://yoomoney.ru/to/4100119140447181/0';
 
 function openPayModal(){
   let uid = document.getElementById('userIdInp').value.trim();
