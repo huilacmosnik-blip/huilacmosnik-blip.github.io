@@ -4,10 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>CYBERDROP — Bento Store</title>
-<script src="https://unpkg.com"></script>
-<script src="https://unpkg.com"></script>
-<script src="https://unpkg.com"></script>
-<script src="https://unpkg.com"></script>
 <style>
   @import url('https://googleapis.com');
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -22,7 +18,7 @@
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 24px;
-    transition: border-color 0.25s, box-shadow 0.25s;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
   .glass:hover {
     border-color: rgba(99, 102, 241, 0.45);
@@ -33,25 +29,25 @@
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #06b6d4; box-shadow: 0 0 12px #06b6d4; }
   .btn-sm { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
-  .hero { text-align: center; padding: 36px 16px 40px; }
+  .hero { text-align: center; padding: 28px 16px 36px; }
   .pill { display: inline-block; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3); color: #a5b4fc; margin-bottom: 16px; }
   .hero h1 { font-size: clamp(28px, 6vw, 48px); font-weight: 800; line-height: 1.12; letter-spacing: -1px; margin-bottom: 14px; }
-  .grad-txt { background: linear-gradient(135deg, #fff 20%, #818cf8 60%, #22d3ee 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { color: #94a3b8; font-size: 15px; max-width: 480px; margin: 0 auto 24px; line-height: 1.5; }
+  .grad-txt { background: linear-gradient(135deg, #fff 20%, #818cf8 60%, #22d3ee 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: all 0.35s ease; display: inline-block; }
+  .hero p { color: #94a3b8; font-size: 15px; max-width: 480px; margin: 0 auto 20px; line-height: 1.5; }
 
   .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
   .span-2 { grid-column: span 2; }
-  .span-4 { grid-column: span 4; }
-  @media (max-width: 720px) {
-    .bento { grid-template-columns: repeat(2, 1fr); }
-    .span-4 { grid-column: span 2; }
-  }
+  @media (max-width: 720px) { .bento { grid-template-columns: repeat(2, 1fr); } }
   .b-card { padding: 20px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 145px; }
+  .b-card:hover { transform: translateY(-4px) scale(1.02); }
   .ico-wrap { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
   .b-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
   .b-sub { font-size: 12px; color: #94a3b8; }
-    .stat-num { font-size: 30px; font-weight: 800; background: linear-gradient(90deg, #fff, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .modal-ov { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+    .stat-num { font-size: 28px; font-weight: 800; background: linear-gradient(90deg, #fff, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.45s ease, transform 0.45s ease; }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+
+  .modal-ov { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 50; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
   @media (min-width: 600px) { .modal-ov { align-items: center; } }
   .modal-box { background: #111218; border: 1px solid rgba(255,255,255,0.12); border-radius: 26px; width: 100%; max-width: 440px; padding: 22px; }
   .inp { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 13px 14px; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
@@ -64,11 +60,44 @@
 </head>
 <body>
 <div class="bg-glow"><div class="orb-1"></div><div class="orb-2"></div></div>
-<div id="root"></div>
-<script type="text/babel">
-const { useState, useEffect } = React;
-const { motion, AnimatePresence } = window.Motion;
+<div class="container">
+  <nav class="glass nav">
+    <div class="logo"><span class="dot"></span> CYBERDROP</div>
+    <button class="btn-sm" onclick="openAdmin()">Настройки</button>
+  </nav>
+  <div class="hero">
+    <div class="pill">⚡ Автовыдача 24/7 • Без паролей</div>
+    <h1>Пополнение игр <br><span id="animWord" class="grad-txt">без входа в аккаунт</span></h1>
+    <p>Выбирайте нужную игру в сетке ниже, указывайте только ваш ID и получайте валюту за полминуты.</p>
+  </div>
+  <div class="bento" id="bentoGrid"></div>
+</div>
+<div id="gameModal" class="modal-ov" onclick="closeAll()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+      <h3 id="mTitle">Игра</h3>
+      <button class="btn-sm" onclick="closeAll()">✕</button>
+    </div>
+    <input id="uidInp" class="inp" placeholder="Введите ID" />
+    <div id="pkGrid" class="pk-grid"></div>
+    <button id="goBtn" class="cta" onclick="submitOrder()">Продолжить</button>
+  </div>
+</div>
 
+<div id="adminModal" class="modal-ov" onclick="closeAll()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+      <h3>Настройки магазина</h3>
+      <button class="btn-sm" onclick="closeAll()">✕</button>
+    </div>
+    <div style="font-size:12px;color:#94a3b8;margin-bottom:6px">Наценка (%):</div>
+    <input id="mkInp" type="number" class="inp" oninput="saveCfg()" />
+    <div style="font-size:12px;color:#94a3b8;margin-bottom:6px">Ваша ссылка для кнопки «Продолжить»:</div>
+    <input id="urlInp" class="inp" placeholder="https://..." oninput="saveCfg()" />
+    <button class="cta" onclick="closeAll()">Сохранить</button>
+  </div>
+</div>
+<script>
 const WORDS = ["без входа в аккаунт", "по ID за 30 секунд", "с гарантией 24/7"];
 const GAMES = [
   { id: 'pubg', name: 'PUBG Mobile', sub: 'По ID игрока • 60–1800 UC', span: 'span-2', color: '#f97316', ph: 'ID игрока (5123456789)', packs: [{n:'60 UC',c:85},{n:'325 UC',c:410},{n:'660 UC',c:810},{n:'1800 UC',c:2050}] },
@@ -78,139 +107,71 @@ const GAMES = [
   { id: 'standoff', name: 'Standoff 2', sub: 'По ID профиля', span: '', color: '#ef4444', ph: 'ID в Standoff 2', packs: [{n:'100 Gold',c:95},{n:'500 Gold',c:440},{n:'1000 Gold',c:850},{n:'3000 Gold',c:2450}] },
   { id: 'mlbb', name: 'Mobile Legends', sub: 'User ID + Zone ID', span: '', color: '#06b6d4', ph: 'User ID (Zone ID)', packs: [{n:'86 Алмазов',c:125},{n:'172 Алмаза',c:245},{n:'257 Алмазов',c:365},{n:'706 Алмазов',c:980}] }
 ];
-  function App() {
-  const [wordIdx, setWordIdx] = useState(0);
-  const [selGame, setSelGame] = useState(null);
-  const [selPack, setSelPack] = useState(0);
-  const [uid, setUid] = useState('');
-  const [adminOpen, setAdminOpen] = useState(false);
-  const [mk, setMk] = useState(() => Number(localStorage.getItem('cd_mk')) || 15);
-  const [link, setLink] = useState(() => localStorage.getItem('cd_url') || '');
 
-  useEffect(() => {
-    const t = setInterval(() => setWordIdx(i => (i + 1) % WORDS.length), 2600);
-    return () => clearInterval(t);
-  }, []);
+let wIdx = 0, selG = null, selP = 0;
+let mk = Number(localStorage.getItem('cd_mk')) || 15;
+let refUrl = localStorage.getItem('cd_url') || '';
+const calc = c => Math.ceil(c * (1 + mk / 100));
 
-  const calc = (c) => Math.ceil(c * (1 + mk / 100));
-
-  const submitOrder = () => {
-    if (!uid.trim()) return alert('Введите ID или @username!');
-    if (link) window.open(link, '_blank');
-    else alert('Заявка создана! Свою ссылку можно добавить в «Настройках».');
-    setSelGame(null); setUid('');
-  };
-
-  return (
-    <div className="container">
-      <motion.nav initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className="glass nav">
-        <div className="logo"><span className="dot"></span> CYBERDROP</div>
-        <button className="btn-sm" onClick={() => setAdminOpen(true)}>Настройки</button>
-      </motion.nav>
-
-      <div className="hero">
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="pill">
-          ⚡ Автовыдача 24/7 • Без паролей
-        </motion.div>
-        <h1>
-          Пополнение игр <br />
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={wordIdx}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.35 }}
-              className="grad-txt"
-              style={{ display: 'inline-block' }}
-            >
-              {WORDS[wordIdx]}
-            </motion.span>
-          </AnimatePresence>
-        </h1>
-        <p>Выбирайте нужную игру в сетке ниже, указывайте только ваш ID и получайте валюту на аккаунт за полминуты.</p>
+setInterval(() => {
+  const el = document.getElementById('animWord');
+  el.style.opacity = '0'; el.style.transform = 'translateY(-10px)';
+  setTimeout(() => {
+    wIdx = (wIdx + 1) % WORDS.length;
+    el.innerText = WORDS[wIdx];
+    el.style.opacity = '1'; el.style.transform = 'translateY(0)';
+  }, 300);
+}, 2600);
+  function renderBento() {
+  const grid = document.getElementById('bentoGrid');
+  grid.innerHTML = GAMES.map((g, i) => `
+    <div class="glass b-card reveal ${g.span}" style="transition-delay:${i*0.05}s" onclick="openGame('${g.id}')">
+      <div class="ico-wrap" style="box-shadow:0 0 20px ${g.color}33;color:${g.color}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       </div>
-            <div className="bento">
-        {GAMES.map((g, i) => (
-          <motion.div
-            key={g.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            whileHover={{ scale: 1.025, y: -3 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => { setSelGame(g); setSelPack(0); setUid(''); }}
-            className={`glass b-card ${g.span}`}
-          >
-            <div className="ico-wrap" style={{ boxShadow: `0 0 20px ${g.color}33`, color: g.color }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-              </svg>
-            </div>
-            <div>
-              <div className="b-title">{g.name}</div>
-              <div className="b-sub">{g.sub}</div>
-            </div>
-          </motion.div>
-        ))}
-
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass b-card span-2">
-          <div className="b-sub">Средняя оценка клиентов</div>
-          <div className="stat-num">5.0 ★★★★★</div>
-          <div className="b-sub">Более 1 800 успешных пополнений</div>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass b-card span-2">
-          <div className="b-sub">Безопасность аккаунта</div>
-          <div className="stat-num">0% риска</div>
-          <div className="b-sub">Пополнение строго по публичному ID / UID</div>
-        </motion.div>
-      </div>
-
-      <AnimatePresence>
-        {selGame && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="modal-ov" onClick={() => setSelGame(null)}>
-            <motion.div initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} className="modal-box" onClick={e => e.stopPropagation()}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-                <h3>{selGame.name}</h3>
-                <button className="btn-sm" onClick={() => setSelGame(null)}>✕</button>
-              </div>
-              <input className="inp" placeholder={selGame.ph} value={uid} onChange={e => setUid(e.target.value)} />
-              <div className="pk-grid">
-                {selGame.packs.map((p, idx) => (
-                  <div key={idx} className={`pk ${selPack === idx ? 'on' : ''}`} onClick={() => setSelPack(idx)}>
-                    <div style={{ fontWeight: 700, fontSize: 14 }}>{p.n}</div>
-                    <div style={{ color: '#22d3ee', fontWeight: 800, marginTop: 4 }}>{calc(p.c)} ₽</div>
-                  </div>
-                ))}
-              </div>
-              <button className="cta" onClick={submitOrder}>Продолжить • {calc(selGame.packs[selPack].c)} ₽</button>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {adminOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="modal-ov" onClick={() => setAdminOpen(false)}>
-            <motion.div initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} className="modal-box" onClick={e => e.stopPropagation()}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-                <h3>Настройки магазина</h3>
-                <button className="btn-sm" onClick={() => setAdminOpen(false)}>✕</button>
-              </div>
-              <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6 }}>Наценка (%):</div>
-              <input type="number" className="inp" value={mk} onChange={e => { setMk(Number(e.target.value)); localStorage.setItem('cd_mk', e.target.value); }} />
-              <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6 }}>Ваша ссылка для кнопки «Продолжить»:</div>
-              <input className="inp" placeholder="https://..." value={link} onChange={e => { setLink(e.target.value); localStorage.setItem('cd_url', e.target.value); }} />
-              <button className="cta" onClick={() => setAdminOpen(false)}>Сохранить</button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div><div class="b-title">${g.name}</div><div class="b-sub">${g.sub}</div></div>
     </div>
-  );
+  `).join('') + `
+    <div class="glass b-card reveal span-2"><div class="b-sub">Средняя оценка клиентов</div><div class="stat-num">5.0 ★★★★★</div><div class="b-sub">Более 1 800 успешных пополнений</div></div>
+    <div class="glass b-card reveal span-2"><div class="b-sub">Безопасность аккаунта</div><div class="stat-num">0% риска</div><div class="b-sub">Пополнение строго по публичному ID / UID</div></div>
+  `;
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+function openGame(id) {
+  selG = GAMES.find(x => x.id === id); selP = 0;
+  document.getElementById('mTitle').innerText = selG.name;
+  document.getElementById('uidInp').value = ''; document.getElementById('uidInp').placeholder = selG.ph;
+  renderPacks();
+  document.getElementById('gameModal').style.display = 'flex';
+}
+function renderPacks() {
+  document.getElementById('pkGrid').innerHTML = selG.packs.map((p, idx) => `
+    <div class="pk ${selP === idx ? 'on' : ''}" onclick="selP=${idx};renderPacks()">
+      <div style="font-weight:700;font-size:14px">${p.n}</div>
+      <div style="color:#22d3ee;font-weight:800;margin-top:4px">${calc(p.c)} ₽</div>
+    </div>`).join('');
+  document.getElementById('goBtn').innerText = 'Продолжить • ' + calc(selG.packs[selP].c) + ' ₽';
+}
+function submitOrder() {
+  const uid = document.getElementById('uidInp').value.trim();
+  if (!uid) return alert('Введите ID или @username!');
+  if (refUrl) window.open(refUrl, '_blank');
+  else alert('Заявка создана! Свою ссылку можно добавить в «Настройках».');
+  closeAll();
+}
+function openAdmin() {
+  document.getElementById('mkInp').value = mk; document.getElementById('urlInp').value = refUrl;
+  document.getElementById('adminModal').style.display = 'flex';
+}
+function saveCfg() {
+  mk = Number(document.getElementById('mkInp').value) || 0; refUrl = document.getElementById('urlInp').value.trim();
+  localStorage.setItem('cd_mk', mk); localStorage.setItem('cd_url', refUrl);
+}
+function closeAll() { document.getElementById('gameModal').style.display = 'none'; document.getElementById('adminModal').style.display = 'none'; }
+
+renderBento();
 </script>
 </body>
 </html>
