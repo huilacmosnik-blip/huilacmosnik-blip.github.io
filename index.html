@@ -260,6 +260,11 @@ let curOrderId = null, checkTimer = null;
 function stopCheck(){ if(checkTimer){ clearInterval(checkTimer); checkTimer = null; } }
 function closeM(id){ if(id === 'payModal') stopCheck(); document.getElementById(id).classList.remove('open'); }
 
+const API_URL = 'https://onrender.com';
+let curOrderId = null, checkTimer = null;
+
+function stopCheck(){ if(checkTimer){ clearInterval(checkTimer); checkTimer = null; } }
+
 async function openPayModal(){
   let uid = document.getElementById('userIdInp').value.trim();
   if(!uid){ alert('Сначала укажи ' + selGame.label + '!'); return; }
@@ -269,7 +274,7 @@ async function openPayModal(){
   document.getElementById('payStep2').style.display = 'none';
   document.getElementById('pmTitle').innerText = selPM + ' • Создание счёта...';
   document.getElementById('pmSum').innerText = sell + ' ₽';
-  document.getElementById('pmBody').innerHTML = '⏳ Подключаемся к серверу (первый запуск до 40 сек)...';
+  document.getElementById('pmBody').innerHTML = '⏳ Подключаемся к серверу...';
   document.getElementById('payModal').classList.add('open');
 
   try {
@@ -290,6 +295,7 @@ async function openPayModal(){
     document.getElementById('pmBody').innerHTML = '❌ Сервер ещё просыпается. Закройте окно и нажмите «Оплатить» снова через 15 сек.';
   }
 }
+
 async function verifyPayment(isAuto = false){
   if(!curOrderId) return;
   try {
