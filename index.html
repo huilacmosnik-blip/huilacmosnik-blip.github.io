@@ -4,103 +4,151 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CYBER DROP — Мгновенное пополнение игр и Telegram Stars</title>
-<meta name="description" content="Быстрая и безопасная покупка игровой валюты: Telegram Stars, PUBG Mobile UC, Brawl Stars, Genshin Impact и Robux по лучшим ценам.">
 <style>
-:root{--bg:#090b16;--glass:rgba(255,255,255,.08);--brd:rgba(255,255,255,.22);--neon:#00f5d4;--pink:#ff2a85;--purp:#7b2cbf}
+:root{--bg:#eef2f9;--glass:rgba(255,255,255,.72);--brd:rgba(255,255,255,.95);--txt:#0f172a;--sub:#475569;--neon:#00b4d8;--pink:#ff2a85;--purp:#7209b7}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:var(--bg);background-image:linear-gradient(rgba(0,245,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,42,133,.04) 1px,transparent 1px);background-size:36px 36px;color:#fff;min-height:100vh;padding:20px 16px 60px;overflow-x:hidden;position:relative}
-.glow1,.glow2{position:fixed;border-radius:50%;filter:blur(85px);z-index:-1;pointer-events:none;opacity:.65}
-.glow1{width:340px;height:340px;background:linear-gradient(135deg,var(--pink),var(--purp));top:-50px;left:-60px}
-.glow2{width:360px;height:360px;background:linear-gradient(135deg,var(--neon),#3a86ff);bottom:-60px;right:-60px}
-.wrap{max-width:920px;margin:0 auto}
-.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--brd);box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:18px;margin-bottom:24px}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,var(--neon),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--neon);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:20px;border:1px solid rgba(0,245,212,.4)}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
-.hero{text-align:center;margin-bottom:26px}
-.hero h1{font-size:28px;font-weight:900;margin-bottom:8px;letter-spacing:-.5px;text-shadow:0 2px 16px rgba(0,245,212,.25)}
-.hero p{color:#cbd5e1;font-size:14px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:22px}
-.g-btn{padding:14px 10px;border-radius:16px;text-align:center;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.g-btn:hover{transform:translateY(-3px);border-color:var(--neon);background:rgba(255,255,255,.12)}
-.g-btn.act{border-color:var(--neon);background:linear-gradient(135deg,rgba(0,245,212,.22),rgba(255,42,133,.22));box-shadow:0 0 22px rgba(0,245,212,.3),inset 0 1px 0 rgba(255,255,255,.35)}
-.g-ico{font-size:26px;margin-bottom:6px;display:block}
-.g-tit{font-size:13px;font-weight:800}
-.main-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-@media(max-width:720px){.main-grid{grid-template-columns:1fr}}
+body{background:var(--bg);background-image:radial-gradient(circle at 10% 10%,rgba(0,180,216,.22),transparent 42%),radial-gradient(circle at 90% 15%,rgba(255,42,133,.18),transparent 42%),radial-gradient(circle at 50% 90%,rgba(114,9,183,.16),transparent 48%),linear-gradient(rgba(15,23,42,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.035) 1px,transparent 1px);background-size:100% 100%,100% 100%,100% 100%,32px 32px,32px 32px;color:var(--txt);min-height:100vh;padding:18px 14px 60px}
+.wrap{max-width:960px;margin:0 auto}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--brd);box-shadow:0 10px 30px rgba(15,23,42,.07),inset 0 1px 0 #fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:18px;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#0284c7,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.h-right{display:flex;align-items:center;gap:8px}
+.cbtn{position:relative;overflow:hidden;border:none;border-radius:12px;padding:9px 15px;font-size:13px;font-weight:800;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.cbtn::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-25deg);transition:.5s}
+.cbtn:hover::after{left:140%}
+.cbtn:active{transform:scale(.95)}
+.btn-login{background:rgba(255,255,255,.85);border:1px solid rgba(2,132,199,.3);color:#0284c7}
+.btn-dev{background:linear-gradient(135deg,#0f172a,#334155);color:#38bdf8;border:1px solid #38bdf8}
+.hero{text-align:center;margin-bottom:22px}
+.hero h1{font-size:26px;font-weight:900;margin-bottom:6px;color:#0f172a}
+.hero p{color:var(--sub);font-size:14px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:20px}
+.g-btn{padding:14px 8px;border-radius:16px;text-align:center;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);backdrop-filter:blur(16px);box-shadow:0 4px 15px rgba(15,23,42,.04)}
+.g-btn:hover{transform:translateY(-3px);border-color:#0284c7;background:rgba(255,255,255,.9)}
+.g-btn.act{border:2px solid var(--pink);background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,42,133,.1));box-shadow:0 8px 22px rgba(255,42,133,.18)}
+.g-ico{font-size:25px;margin-bottom:5px;display:block}
+.g-tit{font-size:12px;font-weight:800;color:#0f172a}
+.main-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media(max-width:740px){.main-grid{grid-template-columns:1fr}}
 .box{border-radius:20px;padding:18px}
-.sec-t{font-size:13px;font-weight:800;color:var(--neon);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;display:flex;justify-content:space-between}
+.sec-t{font-size:12px;font-weight:900;color:#0284c7;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;display:flex;justify-content:space-between}
 .packs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.pack{padding:14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);cursor:pointer;transition:all .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-.pack:hover{border-color:rgba(0,245,212,.6);background:rgba(255,255,255,.1)}
-.pack.act{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,42,133,.25),rgba(123,44,191,.28));box-shadow:0 0 20px rgba(255,42,133,.35),inset 0 1px 0 rgba(255,255,255,.3)}
-.p-amt{font-size:16px;font-weight:900;margin-bottom:4px}
-.p-prc{font-size:14px;font-weight:800;color:var(--neon)}
-.lbl{display:block;font-size:11px;font-weight:700;color:#e2e8f0;margin-bottom:6px;text-transform:uppercase}
-.inp{width:100%;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:700;outline:none;margin-bottom:14px;transition:.2s}
-.inp::placeholder{color:rgba(255,255,255,.5)}
-.inp:focus{border-color:var(--neon);background:rgba(255,255,255,.14);box-shadow:0 0 14px rgba(0,245,212,.3)}
-.sum-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:#cbd5e1}
-.sum-tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);margin-bottom:16px}
-.pay-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,var(--neon),#00bbf9);color:#040407;font-size:15px;font-weight:900;letter-spacing:.5px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-.pay-btn:hover{box-shadow:0 0 26px rgba(0,245,212,.55)}
-.pay-btn:active{transform:scale(.96)}
-.modal-bg{position:fixed;inset:0;background:rgba(9,11,22,.65);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-bg.open{display:flex}
-.modal{max-width:400px;width:100%;border-radius:22px;padding:22px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.pack{padding:13px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);cursor:pointer;transition:all .2s;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.pack:hover{transform:translateY(-2px);background:#fff;border-color:#0284c7}
+.pack.act{border:2px solid #0284c7;background:linear-gradient(135deg,#fff,rgba(0,180,216,.12));box-shadow:0 6px 18px rgba(2,132,199,.16)}
+.p-amt{font-size:15px;font-weight:900;margin-bottom:3px;color:#0f172a}
+.p-prc{font-size:14px;font-weight:800;color:#0284c7}
+.lbl{display:block;font-size:11px;font-weight:800;color:var(--sub);margin-bottom:6px;text-transform:uppercase}
+.inp{width:100%;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid rgba(15,23,42,.15);color:#0f172a;font-size:14px;font-weight:700;outline:none;margin-bottom:12px;transition:.2s}
+.inp:focus{border-color:var(--pink);background:#fff;box-shadow:0 0 0 3px rgba(255,42,133,.15)}
+.pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px}
+.pm{padding:9px 8px;border-radius:11px;background:rgba(255,255,255,.65);border:1px solid rgba(15,23,42,.12);font-size:12px;font-weight:800;cursor:pointer;text-align:center;transition:.2s;color:#1e293b}
+.pm.act{border:2px solid var(--pink);background:rgba(255,42,133,.08);color:var(--pink)}
+.sum-tot{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900;padding-top:10px;border-top:1px solid rgba(15,23,42,.1);margin-bottom:14px}
+.pay-btn{width:100%;padding:14px;background:linear-gradient(90deg,#0284c7,var(--pink));color:#fff;font-size:15px;box-shadow:0 8px 22px rgba(255,42,133,.28)}
+.m-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.m-bg.open{display:flex}
+.modal{max-width:410px;width:100%;border-radius:22px;padding:22px;background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 20px 50px rgba(15,23,42,.2)}
+.auth-btn{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(15,23,42,.12);background:#fff;font-weight:800;font-size:13px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.auth-btn:hover{border-color:#0284c7;transform:translateY(-1px)}
+.dev-panel{display:none;border-radius:18px;padding:16px;margin-bottom:18px;background:rgba(15,23,42,.92);color:#fff;border:1px solid #38bdf8}
+.dev-panel.show{display:block}
 </style>
 </head>
 <body>
-<div class="glow1"></div><div class="glow2"></div>
 <div class="wrap">
   <header class="glass">
     <div class="logo">⚡ CYBER DROP</div>
-    <div class="status"><div class="pulse"></div>Автовыдача 24/7</div>
+    <div class="h-right">
+      <button class="cbtn btn-login" id="userBtn" onclick="openAuth()">👤 Войти</button>
+    </div>
   </header>
 
+  <!-- СКРЫТАЯ ПАНЕЛЬ РАЗРАБОТЧИКА (видна только в акке разработчика) -->
+  <div class="dev-panel" id="devPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-weight:900;color:#38bdf8;font-size:14px">👑 ПАНЕЛЬ РАЗРАБОТЧИКА (ADMIN)</span>
+      <button onclick="logout()" style="background:#ef4444;border:none;color:#fff;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">Выйти</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;margin-bottom:10px">
+      <div style="background:rgba(255,255,255,.08);padding:8px;border-radius:10px"><span>Заказов:</span><br><b id="dOrders" style="font-size:15px">0</b></div>
+      <div style="background:rgba(255,255,255,.08);padding:8px;border-radius:10px"><span>Оборот:</span><br><b id="dTurn" style="font-size:15px;color:#38bdf8">0 ₽</b></div>
+      <div style="background:rgba(255,255,255,.08);padding:8px;border-radius:10px"><span>Твоя маржа:</span><br><b id="dProf" style="font-size:15px;color:#34d399">+0 ₽</b></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+      <span>Наценка сайта (%):</span>
+      <input type="number" id="devMarginInp" value="18" style="width:70px;padding:5px 8px;border-radius:8px;border:1px solid #38bdf8;background:#0f172a;color:#fff;font-weight:800" onchange="updMargin(this.value)">
+    </div>
+  </div>
+
   <div class="hero">
-    <h1>Мгновенный донат без входа в аккаунт</h1>
-    <p>Оплата по ID или юзернейму • Автоматическая отправка за 15 секунд</p>
+    <h1>Пополнение игр по ID и Telegram Stars</h1>
+    <p>Без входа в аккаунт • Мгновенная доставка за 15 секунд • Оплата по РФ и криптой</p>
   </div>
 
   <div class="games" id="gameList"></div>
 
   <div class="main-grid">
     <div class="glass box">
-      <div class="sec-t"><span>1. Выбери номинал</span><span id="curGameName">Telegram Stars</span></div>
+      <div class="sec-t"><span>1. Выбери пакет</span><span id="curGameName">Telegram Stars</span></div>
       <div class="packs" id="packList"></div>
     </div>
 
     <div class="glass box">
-      <div class="sec-t"><span>2. Оформление</span><span>⚡ API</span></div>
+      <div class="sec-t"><span>2. Данные и оплата</span><span>⚡ БЕЗ ВХОДА</span></div>
       <label class="lbl" id="idLabel">Твой @username в Telegram</label>
       <input type="text" class="inp" id="userIdInp" placeholder="@username">
 
-      <div class="sum-row"><span>Товар:</span><b id="sItem" style="color:#fff">—</b></div>
-      <div class="sum-row"><span>Доставка:</span><b style="color:var(--neon)">Моментально (Авто)</b></div>
-      <div class="sum-tot"><span>К оплате:</span><span id="sPrice" style="color:var(--neon)">0 ₽</span></div>
+      <label class="lbl">Способ оплаты (РФ / Крипта)</label>
+      <div class="pay-methods" id="pmList">
+        <div class="pm act" onclick="pickPM('СБП (QR / Банки РФ)',this)">📱 СБП (Все банки)</div>
+        <div class="pm" onclick="pickPM('Карта РФ (МИР / Visa / MC)',this)">💳 Карта РФ (МИР)</div>
+        <div class="pm" onclick="pickPM('ЮMoney / SberPay',this)">🟣 ЮMoney / T-Pay</div>
+        <div class="pm" onclick="pickPM('CryptoBot (USDT / TON)',this)">💎 CryptoBot (USDT)</div>
+      </div>
 
-      <button class="pay-btn" onclick="createOrder()">ПЕРЕЙТИ К ОПЛАТЕ →</button>
+      <div class="sum-tot"><span>К оплате:</span><span id="sPrice" style="color:#0284c7">0 ₽</span></div>
+      <button class="cbtn pay-btn" onclick="openPayModal()">ОПЛАТИТЬ СЕЙЧАС →</button>
+    </div>
+  </div>
+</div>
+<!-- МОДАЛКА АВТОРИЗАЦИИ -->
+<div class="m-bg" id="authModal" onclick="if(event.target===this)closeM('authModal')">
+  <div class="modal">
+    <h3 style="font-size:18px;font-weight:900;margin-bottom:4px">Вход в CYBER DROP</h3>
+    <p style="font-size:12px;color:#64748b;margin-bottom:14px">Выбери удобный способ авторизации</p>
+    <button class="auth-btn" onclick="loginAs('Telegram User','user')">✈️ Войти через Telegram</button>
+    <button class="auth-btn" onclick="loginAs('Яндекс ID','user')">🔴 Войти через Яндекс ID</button>
+    <button class="auth-btn" onclick="loginAs('VK ID','user')">🔵 Войти через VK ID</button>
+    <button class="auth-btn" onclick="loginEmail()">✉️ Войти по Почте (Email)</button>
+    <div style="border-top:1px solid #e2e8f0;margin:12px 0;padding-top:12px">
+      <button class="cbtn btn-dev" style="width:100%" onclick="loginDev()">👑 Войти как Разработчик (Admin)</button>
     </div>
   </div>
 </div>
 
-<div class="modal-bg" id="ordModal" onclick="if(event.target===this)closeMod()">
-  <div class="glass modal">
-    <div style="font-size:34px;margin-bottom:8px">💳</div>
-    <h3 style="font-size:18px;margin-bottom:6px">Счёт сформирован</h3>
-    <p id="modDesc" style="font-size:13px;color:#e2e8f0;margin-bottom:14px"></p>
-    <div style="background:rgba(0,0,0,.35);padding:12px;border-radius:12px;font-size:12px;color:#cbd5e1;margin-bottom:16px;text-align:left">
-      <div>1. Клиент оплачивает счёт по СБП / Карте / Крипте.</div>
-      <div style="margin-top:4px">2. Сразу после оплаты сервер забирает деньги и автоматически покупает товар у поставщика.</div>
-      <div style="margin-top:4px;color:var(--neon);font-weight:700" id="modProfit"></div>
+<!-- МОДАЛКА ОПЛАТЫ И ПРОВЕРКИ ТРАНЗАКЦИИ -->
+<div class="m-bg" id="payModal" onclick="if(event.target===this)closeM('payModal')">
+  <div class="modal" style="text-align:center">
+    <div id="payStep1">
+      <div style="font-size:12px;font-weight:800;color:#0284c7;text-transform:uppercase;margin-bottom:4px" id="pmTitle">СБП</div>
+      <div style="font-size:26px;font-weight:900;margin-bottom:10px" id="pmSum">0 ₽</div>
+      <div id="pmBody" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:14px;font-size:13px"></div>
+      <button class="cbtn pay-btn" onclick="verifyPayment()">✅ Я оплатил (Проверить)</button>
+      <button onclick="closeM('payModal')" style="margin-top:8px;background:none;border:none;color:#64748b;font-size:12px;font-weight:700;cursor:pointer">Отменить</button>
     </div>
-    <button class="pay-btn" onclick="closeMod()">Понятно, закрыть</button>
+    <div id="payStep2" style="display:none;padding:16px 0">
+      <div style="font-size:38px;margin-bottom:8px">🎉</div>
+      <h3 style="font-size:19px;font-weight:900;color:#059669;margin-bottom:6px">Оплата подтверждена!</h3>
+      <p id="doneText" style="font-size:13px;color:#334155;margin-bottom:16px"></p>
+      <button class="cbtn pay-btn" onclick="closeM('payModal')">Отлично, закрыть</button>
+    </div>
   </div>
 </div>
 <script>
-const MARGIN_PERCENT = 18;
+let marginPct = 18;
+let stats = JSON.parse(localStorage.getItem('cd_stats')) || { orders: 0, turn: 0, prof: 0 };
+let curUser = JSON.parse(localStorage.getItem('cd_user')) || null;
 
 const CATALOG = new Array(
   {
@@ -112,19 +160,11 @@ const CATALOG = new Array(
     )
   },
   {
-    id: 'pubg', name: 'PUBG Mobile', ico: '🔫', label: 'Player ID (цифры из профиля)', ph: '5123456789',
+    id: 'pubg', name: 'PUBG Mobile', ico: '🔫', label: 'Player ID (только цифры)', ph: '5123456789',
     packs: new Array(
       { amt: '60 UC', cost: 78 }, { amt: '325 UC', cost: 385 },
       { amt: '660 UC', cost: 760 }, { amt: '1800 UC', cost: 1920 },
       { amt: '3850 UC', cost: 3800 }, { amt: '8100 UC', cost: 7550 }
-    )
-  },
-  {
-    id: 'brawl', name: 'Brawl Stars', ico: '💀', label: 'Тег игрока (начинается с #)', ph: '#2PP890L',
-    packs: new Array(
-      { amt: '30 Гемов', cost: 155 }, { amt: '80 Гемов', cost: 390 },
-      { amt: '170 Гемов', cost: 770 }, { amt: '360 Гемов', cost: 1520 },
-      { amt: 'Brawl Pass', cost: 580 }, { amt: 'Brawl Pass Plus', cost: 820 }
     )
   },
   {
@@ -136,76 +176,115 @@ const CATALOG = new Array(
     )
   },
   {
-    id: 'roblox', name: 'Roblox (Robux)', ico: '🟥', label: 'Никнейм в Roblox', ph: 'PlayerName123',
+    id: 'hsr', name: 'Honkai: Star Rail', ico: '🚂', label: 'UID игрока (9 цифр)', ph: '700123456',
     packs: new Array(
-      { amt: '80 Robux', cost: 85 }, { amt: '400 Robux', cost: 395 },
-      { amt: '800 Robux', cost: 780 }, { amt: '1700 Robux', cost: 1590 }
+      { amt: '60 Сущностей', cost: 75 }, { amt: '300 Сущностей', cost: 370 },
+      { amt: '980 Сущностей', cost: 1120 }, { amt: 'Пропуск снабжения', cost: 365 }
+    )
+  },
+  {
+    id: 'mlbb', name: 'Mobile Legends', ico: '⚔️', label: 'User ID и (Zone ID)', ph: '12345678 (1234)',
+    packs: new Array(
+      { amt: '86 Алмазов', cost: 115 }, { amt: '172 Алмазов', cost: 225 },
+      { amt: '257 Алмазов', cost: 335 }, { amt: '706 Алмазов', cost: 890 },
+      { amt: 'Алмазный пропуск', cost: 145 }
+    )
+  },
+  {
+    id: 'ff', name: 'Free Fire', ico: '🔥', label: 'ID игрока в Free Fire', ph: '2345678901',
+    packs: new Array(
+      { amt: '100 Алмазов', cost: 82 }, { amt: '310 Алмазов', cost: 245 },
+      { amt: '520 Алмазов', cost: 405 }, { amt: '1060 Алмазов', cost: 810 }
+    )
+  },
+  {
+    id: 'steam', name: 'Steam Баланс', ico: '🎮', label: 'Логин аккаунта Steam (не ник!)', ph: 'my_steam_login',
+    packs: new Array(
+      { amt: '200 ₽ на баланс', cost: 205 }, { amt: '500 ₽ на баланс', cost: 510 },
+      { amt: '1 000 ₽ на баланс', cost: 1015 }, { amt: '2 500 ₽ на баланс', cost: 2530 }
     )
   }
 );
-let selGame = CATALOG.at(0), selPackIdx = 0;
+let selGame = CATALOG.at(0), selPackIdx = 0, selPM = 'СБП (QR / Банки РФ)';
 
-function calcSellPrice(cost){
-  return Math.ceil((cost * (1 + MARGIN_PERCENT / 100)) / 5) * 5;
+function calcSell(cost){ return Math.ceil((cost * (1 + marginPct / 100)) / 5) * 5; }
+
+function syncUserUI(){
+  const btn = document.getElementById('userBtn'), dp = document.getElementById('devPanel');
+  if(!curUser){ btn.innerText = '👤 Войти'; btn.className = 'cbtn btn-login'; dp.classList.remove('show'); return; }
+  if(curUser.role === 'dev'){
+    btn.innerText = '👑 DEV ADMIN'; btn.className = 'cbtn btn-dev'; dp.classList.add('show');
+    document.getElementById('dOrders').innerText = stats.orders;
+    document.getElementById('dTurn').innerText = stats.turn.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('dProf').innerText = '+' + stats.prof.toLocaleString('ru-RU') + ' ₽';
+  } else {
+    btn.innerText = '👤 ' + curUser.name; btn.className = 'cbtn btn-login'; dp.classList.remove('show');
+  }
 }
 
+function openAuth(){ if(curUser && curUser.role !== 'dev'){ if(confirm('Выйти из аккаунта ' + curUser.name + '?')) logout(); return; } document.getElementById('authModal').classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+function loginAs(name, role){ curUser = {name, role}; localStorage.setItem('cd_user', JSON.stringify(curUser)); closeM('authModal'); syncUserUI(); }
+function loginEmail(){ let em = prompt('Введи Email для входа:'); if(em && em.includes('@')) loginAs(em.split('@').at(0), 'user'); }
+function loginDev(){
+  let pass = prompt('Введи пароль разработчика (по умолчанию: 7777):');
+  if(pass === '7777') loginAs('Developer', 'dev');
+  else if(pass !== null) alert('Неверный пароль разработчика!');
+}
+function logout(){ curUser = null; localStorage.removeItem('cd_user'); syncUserUI(); }
+function updMargin(v){ let n = parseFloat(v); if(n >= 0 && n <= 200){ marginPct = n; renderPacks(); } }
+
 function renderGames(){
-  document.getElementById('gameList').innerHTML = CATALOG.map(g => `
-    <div class="g-btn ${g.id === selGame.id ? 'act' : ''}" onclick="pickGame('${g.id}')">
-      <span class="g-ico">${g.ico}</span>
-      <div class="g-tit">${g.name}</div>
-    </div>
-  `).join('');
+  document.getElementById('gameList').innerHTML = CATALOG.map(g => `<div class="g-btn ${g.id === selGame.id ? 'act' : ''}" onclick="pickGame('${g.id}')"><span class="g-ico">${g.ico}</span><div class="g-tit">${g.name}</div></div>`).join('');
 }
 
 function pickGame(id){
-  selGame = CATALOG.find(x => x.id === id) || CATALOG.at(0);
-  selPackIdx = 0;
+  selGame = CATALOG.find(x => x.id === id) || CATALOG.at(0); selPackIdx = 0;
   document.getElementById('curGameName').innerText = selGame.name;
   document.getElementById('idLabel').innerText = selGame.label;
   document.getElementById('userIdInp').placeholder = selGame.ph;
-  renderGames();
-  renderPacks();
+  renderGames(); renderPacks();
 }
 
 function renderPacks(){
-  document.getElementById('packList').innerHTML = selGame.packs.map((p, i) => {
-    let sell = calcSellPrice(p.cost);
-    return `<div class="pack ${i === selPackIdx ? 'act' : ''}" onclick="pickPack(${i})">
-      <div class="p-amt">${p.amt}</div>
-      <div class="p-prc">${sell.toLocaleString('ru-RU')} ₽</div>
-    </div>`;
-  }).join('');
-  updateSummary();
+  document.getElementById('packList').innerHTML = selGame.packs.map((p, i) => `<div class="pack ${i === selPackIdx ? 'act' : ''}" onclick="pickPack(${i})"><div class="p-amt">${p.amt}</div><div class="p-prc">${calcSell(p.cost).toLocaleString('ru-RU')} ₽</div></div>`).join('');
+  document.getElementById('sPrice').innerText = calcSell(selGame.packs.at(selPackIdx).cost).toLocaleString('ru-RU') + ' ₽';
 }
 
-function pickPack(i){
-  selPackIdx = i;
-  renderPacks();
-}
+function pickPack(i){ selPackIdx = i; renderPacks(); }
+function pickPM(name, el){ selPM = name; document.querySelectorAll('.pm').forEach(x=>x.classList.remove('act')); el.classList.add('act'); }
 
-function updateSummary(){
-  let p = selGame.packs.at(selPackIdx);
-  let sell = calcSellPrice(p.cost);
-  document.getElementById('sItem').innerText = `${selGame.name} — ${p.amt}`;
-  document.getElementById('sPrice').innerText = `${sell.toLocaleString('ru-RU')} ₽`;
-}
-
-function createOrder(){
+function openPayModal(){
   let uid = document.getElementById('userIdInp').value.trim();
-  if(!uid){ alert('Пожалуйста, введи свой ID или @username для доставки!'); return; }
-  let p = selGame.packs.at(selPackIdx);
-  let sell = calcSellPrice(p.cost);
-  let profit = sell - p.cost;
+  if(!uid){ alert('Сначала укажи ' + selGame.label + '!'); return; }
+  let p = selGame.packs.at(selPackIdx), sell = calcSell(p.cost);
+  document.getElementById('payStep1').style.display = 'block';
+  document.getElementById('payStep2').style.display = 'none';
+  document.getElementById('pmTitle').innerText = selPM;
+  document.getElementById('pmSum').innerText = sell.toLocaleString('ru-RU') + ' ₽';
 
-  document.getElementById('modDesc').innerText = `Товар: ${selGame.name} (${p.amt}) для ${uid} на сумму ${sell} ₽`;
-  document.getElementById('modProfit').innerText = `💰 Твоя чистая маржа: +${profit} ₽ (Закупка: ${p.cost} ₽ → Продажа: ${sell} ₽)`;
-  document.getElementById('ordModal').classList.add('open');
+  let bodyHtml = '';
+  if(selPM.includes('СБП')) bodyHtml = `<img src="https://qrserver.com{sell}_RUB" style="border-radius:10px;margin-bottom:6px"><div style="color:#475569">Отсканируй QR в приложении любого банка РФ</div>`;
+  else if(selPM.includes('Карта')) bodyHtml = `<input class="inp" placeholder="2200 7007 •••• •••• (Карта РФ)" style="margin-bottom:6px"><div style="display:flex;gap:6px"><input class="inp" placeholder="ММ/ГГ" style="margin:0"><input class="inp" placeholder="CVC" style="margin:0"></div>`;
+  else if(selPM.includes('CryptoBot')) bodyHtml = `<div style="font-weight:800;color:#0284c7;margin-bottom:4px">Счёт в @CryptoBot сформирован</div><div style="color:#475569">Сумма: ${(sell / 82.5).toFixed(2)} USDT (TON / TRC20)</div>`;
+  else bodyHtml = `<div style="font-weight:800;margin-bottom:4px">Переход в ${selPM}</div><div style="color:#475569">Оплата в 1 клик без комиссии</div>`;
+
+  document.getElementById('pmBody').innerHTML = bodyHtml;
+  document.getElementById('payModal').classList.add('open');
 }
 
-function closeMod(){ document.getElementById('ordModal').classList.remove('open'); }
+function verifyPayment(){
+  let uid = document.getElementById('userIdInp').value.trim();
+  let p = selGame.packs.at(selPackIdx), sell = calcSell(p.cost), prof = sell - p.cost;
+  stats.orders += 1; stats.turn += sell; stats.prof += prof;
+  localStorage.setItem('cd_stats', JSON.stringify(stats)); syncUserUI();
 
-pickGame('stars');
+  document.getElementById('payStep1').style.display = 'none';
+  document.getElementById('payStep2').style.display = 'block';
+  document.getElementById('doneText').innerText = `Товар «${selGame.name} — ${p.amt}» успешно отправлен на ${uid}!`;
+}
+
+syncUserUI(); pickGame('stars');
 </script>
 </body>
 </html>
