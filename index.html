@@ -254,37 +254,65 @@ function renderPacks(){
 function pickPack(i){ selPackIdx = i; renderPacks(); }
 function pickPM(name, el){ selPM = name; document.querySelectorAll('.pm').forEach(x=>x.classList.remove('act')); el.classList.add('act'); }
 
-function openPayModal(){
+const API_URL = 'https://onrender.com';
+let curOrderId = null, checkTimer = null;
+
+function stopCheck(){ if(checkTimer){ clearInterval(checkTimer); checkTimer = null; } }
+function closeM(id){ if(id === 'payModal') stopCheck(); document.getElementById(id).classList.remove('open'); }
+
+async function openPayModal(){
   let uid = document.getElementById('userIdInp').value.trim();
   if(!uid){ alert('Сначала укажи ' + selGame.label + '!'); return; }
   let p = selGame.packs.at(selPackIdx), sell = calcSell(p.cost);
+  stopCheck();
   document.getElementById('payStep1').style.display = 'block';
   document.getElementById('payStep2').style.display = 'none';
-  document.getElementById('pmTitle').innerText = selPM;
-  document.getElementById('pmSum').innerText = sell.toLocaleString('ru-RU') + ' ₽';
-
-  let bodyHtml = '';
-  if(selPM.includes('СБП')) bodyHtml = `<img src="https://qrserver.com{sell}_RUB" style="border-radius:10px;margin-bottom:6px"><div style="color:#475569">Отсканируй QR в приложении любого банка РФ</div>`;
-  else if(selPM.includes('Карта')) bodyHtml = `<input class="inp" placeholder="2200 7007 •••• •••• (Карта РФ)" style="margin-bottom:6px"><div style="display:flex;gap:6px"><input class="inp" placeholder="ММ/ГГ" style="margin:0"><input class="inp" placeholder="CVC" style="margin:0"></div>`;
-  else if(selPM.includes('CryptoBot')) bodyHtml = `<div style="font-weight:800;color:#0284c7;margin-bottom:4px">Счёт в @CryptoBot сформирован</div><div style="color:#475569">Сумма: ${(sell / 82.5).toFixed(2)} USDT (TON / TRC20)</div>`;
-  else bodyHtml = `<div style="font-weight:800;margin-bottom:4px">Переход в ${selPM}</div><div style="color:#475569">Оплата в 1 клик без комиссии</div>`;
-
-  document.getElementById('pmBody').innerHTML = bodyHtml;
+  document.getElementById('pmTitle').innerText = selPM + ' • Создание счёта...';
+  document.getElementById('pmSum').innerText = sell + ' ₽';
+  document.getElementById('pmBody').innerHTML = '⏳ Подключаемся к серверу (первый запуск до 40 сек)...';
   document.getElementById('payModal').classList.add('open');
+
+  try {
+    let res = await fetch(API_URL + '/create_order', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ game: selGame.name, pack: p.amt, target: uid, price: sell })
+    });
+    let data = await res.json();
+    curOrderId = data.order_id;
+    document.getElementById('pmTitle').innerText = `Заказ #${data.order_id} • СБП`;
+    document.getElementById('pmSum').innerText = data.exact_amount.toFixed(2) + ' ₽';
+    document.getElementById('pmBody').innerHTML = `
+      <div style="color:#e11d48;font-weight:800;margin-bottom:6px">⚠️ Переведите РОВНО ${data.exact_amount.toFixed(2)} ₽ (с копейками!)</div>
+      <div style="font-size:15px;font-weight:900;color:#0f172a;background:#fff;padding:8px;border-radius:10px;border:1px dashed #0284c7;margin-bottom:6px">${data.sbp}</div>
+      <div style="font-size:11px;color:#475569">Автопроверка оплаты каждые 3 сек...</div>`;
+    checkTimer = setInterval(() => verifyPayment(true), 3000);
+  } catch(e) {
+    document.getElementById('pmBody').innerHTML = '❌ Сервер ещё просыпается. Закройте окно и нажмите «Оплатить» снова через 15 сек.';
+  }
 }
+async function verifyPayment(isAuto = false){
+  if(!curOrderId) return;
+  try {
+    let res = await fetch(API_URL + '/check_order/' + curOrderId);
+    let data = await res.json();
+    if(data.status === 'paid'){
+      stopCheck();
+      let uid = document.getElementById('userIdInp').value.trim();
+      let p = selGame.packs.at(selPackIdx), sell = calcSell(p.cost), prof = sell - p.cost;
+      stats.orders += 1; stats.turn += sell; stats.prof += prof;
+      localStorage.setItem('cd_stats', JSON.stringify(stats)); syncUserUI();
 
-function verifyPayment(){
-  let uid = document.getElementById('userIdInp').value.trim();
-  let p = selGame.packs.at(selPackIdx), sell = calcSell(p.cost), prof = sell - p.cost;
-  stats.orders += 1; stats.turn += sell; stats.prof += prof;
-  localStorage.setItem('cd_stats', JSON.stringify(stats)); syncUserUI();
-
-  document.getElementById('payStep1').style.display = 'none';
-  document.getElementById('payStep2').style.display = 'block';
-  document.getElementById('doneText').innerText = `Товар «${selGame.name} — ${p.amt}» успешно отправлен на ${uid}!`;
+      document.getElementById('payStep1').style.display = 'none';
+      document.getElementById('payStep2').style.display = 'block';
+      document.getElementById('doneText').innerText = `Товар «${selGame.name} — ${p.amt}» отправлен на ${uid}!`;
+    } else if(!isAuto) {
+      alert('Оплата пока не поступила. Убедитесь, что перевели точную сумму с копейками!');
+    }
+  } catch(e) {}
 }
 
 syncUserUI(); pickGame('stars');
+
 </script>
 </body>
 </html>
