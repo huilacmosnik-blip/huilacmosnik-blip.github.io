@@ -173,13 +173,23 @@
 </div>
 <script>
 const WORDS = ["моментального старта", "новых скинов", "боевых пропусков", "побед в матчах"];
+
+const ICONS = {
+  pubg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>`,
+  stars: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`,
+  brawl: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1v3h6v-3h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="11" r="1.2" fill="currentColor"/><circle cx="14.5" cy="11" r="1.2" fill="currentColor"/></svg>`,
+  genshin: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/><circle cx="12" cy="12" r="2"/></svg>`,
+  steam: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>`,
+  standoff: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><polygon points="12 7 16.5 9.5 16.5 14.5 12 17 7.5 14.5 7.5 9.5 12 7"/></svg>`
+};
+
 const DATA = [
-  { name: "PUBG Mobile", desc: "UC и Royale Pass по ID игрока", ico: "🪖", min: 89, unit: "UC", step: 60, rate: 1.45, ph: "ID игрока (5123456789)", packs: [{n:"60 UC",p:89},{n:"325 UC",p:449},{n:"660 UC",p:889},{n:"Royale Pass",p:920}] },
-  { name: "Telegram Stars", desc: "Звёзды по @username без входа", ico: "⭐", min: 85, unit: "Stars", step: 50, rate: 1.65, ph: "Ваш @username", packs: [{n:"50 ⭐",p:85},{n:"100 ⭐",p:165},{n:"250 ⭐",p:399},{n:"500 ⭐",p:780}] },
-  { name: "Brawl Stars", desc: "Гемы и Brawl Pass по тегу", ico: "💀", min: 179, unit: "Гемов", step: 30, rate: 5.5, ph: "Тег игрока (#2PP98L0)", packs: [{n:"30 Гемов",p:179},{n:"80 Гемов",p:439},{n:"Brawl Pass",p:690},{n:"Pass Plus",p:990}] },
-  { name: "Genshin Impact", desc: "Кристаллы и Луна по UID", ico: "✨", min: 89, unit: "Крист.", step: 60, rate: 1.4, ph: "UID (9 цифр) и сервер", packs: [{n:"Луна 30 дн.",p:429},{n:"60 Крист.",p:89},{n:"300+30 Крист.",p:429},{n:"980+110 Крист.",p:1320}] },
-  { name: "Steam (РФ/СНГ)", desc: "Пополнение баланса по логину", ico: "🎮", min: 115, unit: "₽", step: 100, rate: 1.12, ph: "Логин аккаунта Steam", packs: [{n:"100 ₽",p:115},{n:"250 ₽",p:280},{n:"500 ₽",p:560},{n:"1000 ₽",p:1110}] },
-  { name: "Standoff 2", desc: "Голда и наборы по ID", ico: "🔫", min: 109, unit: "Gold", step: 100, rate: 1.05, ph: "ID в Standoff 2", packs: [{n:"100 Gold",p:109},{n:"500 Gold",p:499},{n:"1000 Gold",p:960},{n:"3000 Gold",p:2790}] }
+  { name: "PUBG Mobile", desc: "UC и Royale Pass по ID игрока", svg: ICONS.pubg, clr: "#f97316", min: 89, unit: "UC", step: 60, rate: 1.45, ph: "ID игрока (5123456789)", packs: [{n:"60 UC",p:89},{n:"325 UC",p:449},{n:"660 UC",p:889},{n:"Royale Pass",p:920}] },
+  { name: "Telegram Stars", desc: "Звёзды по @username без входа", svg: ICONS.stars, clr: "#38bdf8", min: 85, unit: "Stars", step: 50, rate: 1.65, ph: "Ваш @username", packs: [{n:"50 ⭐",p:85},{n:"100 ⭐",p:165},{n:"250 ⭐",p:399},{n:"500 ⭐",p:780}] },
+  { name: "Brawl Stars", desc: "Гемы и Brawl Pass по тегу", svg: ICONS.brawl, clr: "#eab308", min: 179, unit: "Гемов", step: 30, rate: 5.5, ph: "Тег игрока (#2PP98L0)", packs: [{n:"30 Гемов",p:179},{n:"80 Гемов",p:439},{n:"Brawl Pass",p:690},{n:"Pass Plus",p:990}] },
+  { name: "Genshin Impact", desc: "Кристаллы и Луна по UID", svg: ICONS.genshin, clr: "#a855f7", min: 89, unit: "Крист.", step: 60, rate: 1.4, ph: "UID (9 цифр) и сервер", packs: [{n:"Луна 30 дн.",p:429},{n:"60 Крист.",p:89},{n:"300+30 Крист.",p:429},{n:"980+110 Крист.",p:1320}] },
+  { name: "Steam (РФ/СНГ)", desc: "Пополнение баланса по логину", svg: ICONS.steam, clr: "#06b6d4", min: 115, unit: "₽", step: 100, rate: 1.12, ph: "Логин аккаунта Steam", packs: [{n:"100 ₽",p:115},{n:"250 ₽",p:280},{n:"500 ₽",p:560},{n:"1000 ₽",p:1110}] },
+  { name: "Standoff 2", desc: "Голда и наборы по ID", svg: ICONS.standoff, clr: "#ec4899", min: 109, unit: "Gold", step: 100, rate: 1.05, ph: "ID в Standoff 2", packs: [{n:"100 Gold",p:109},{n:"500 Gold",p:499},{n:"1000 Gold",p:960},{n:"3000 Gold",p:2790}] }
 ];
 
 const PAYMENT_LINK = ""; // Вставьте сюда вашу ссылку оплаты позже
@@ -201,7 +211,7 @@ window.addEventListener("mousemove", e => { glow.style.left = e.clientX + "px"; 
 document.getElementById("catalogGrid").innerHTML = DATA.map((g, i) => `
   <div class="glass g-card">
     <div>
-      <div class="g-ico" style="background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.3)">${g.ico}</div>
+      <div class="g-ico" style="background:linear-gradient(135deg, ${g.clr}28, rgba(255,255,255,0.03));border:1px solid ${g.clr}55;box-shadow:0 8px 24px -4px ${g.clr}40;color:${g.clr}">${g.svg}</div>
       <h3 style="font-size:15px;margin-bottom:4px">${g.name}</h3>
       <p style="font-size:12px;color:var(--muted)">${g.desc}</p>
     </div>
@@ -231,7 +241,7 @@ function orderFromCalc() {
 function openModal(idx) {
   activeGame = idx; activePack = 0;
   const g = DATA[idx];
-  document.getElementById("mGameName").innerText = `${g.ico} ${g.name}`;
+  document.getElementById("mGameName").innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;color:${g.clr}">${g.svg} <span style="color:#fff">${g.name}</span></span>`;
   document.getElementById("mUid").placeholder = g.ph;
   renderModalPacks();
   document.getElementById("orderModal").classList.add("open");
